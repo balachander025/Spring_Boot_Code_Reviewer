@@ -1,6 +1,15 @@
+# Use official Java image
 FROM openjdk:17-jdk-slim
+
+# Set working directory
 WORKDIR /app
 
-COPY target/*.jar app.jar
+# Copy project files
+COPY . .
 
-CMD ["java", "-jar", "app.jar"]
+# Build the project
+RUN chmod +x mvnw
+RUN ./mvnw clean package -DskipTests
+
+# Run the jar
+CMD ["java", "-jar", "target/*.jar"]
