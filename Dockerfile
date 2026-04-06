@@ -4,7 +4,10 @@ WORKDIR /app
 
 COPY . .
 
-RUN chmod +x mvnw
-RUN ./mvnw clean package -DskipTests
+# Install Maven
+RUN apt-get update && apt-get install -y maven
+
+# Build project
+RUN mvn clean package -DskipTests
 
 CMD ["java", "-jar", "target/*.jar"]
